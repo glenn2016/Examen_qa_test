@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.13.3 on win32)" generated="2025-08-07T16:32:15.628167" rpa="false" schemaversion="5">
+<suite id="s1" name="Update Product" source="C:\Users\Lenovo 2024\Desktop\Examen_qa_test\lab1\testcases\update_product.robot">
+<test id="s1-t1" name="Update Product Price" line="7">
+<kw name="Connect To Mongo" owner="MongoDBLibrary">
+<arg>${MONGO_URI}</arg>
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-07T16:32:15.722345" elapsed="0.349083"/>
+</kw>
+<kw name="Insert Product" owner="MongoDBLibrary">
+<msg time="2025-08-07T16:32:17.874843" level="INFO">${id} = 6894b8f07eaacf00d75f60ed</msg>
+<var>${id}</var>
+<arg>{"title": "bisket nike", "price": 15.0, "description": "Hat desc", "category": "accessories", "image": "img", "rating": {"rate": 3, "count": 30}}</arg>
+<status status="PASS" start="2025-08-07T16:32:16.071703" elapsed="1.803248"/>
+</kw>
+<kw name="Update Product Price" owner="MongoDBLibrary">
+<msg time="2025-08-07T16:32:17.992351" level="INFO">${count} = 1</msg>
+<var>${count}</var>
+<arg>${id}</arg>
+<arg>18.0</arg>
+<status status="PASS" start="2025-08-07T16:32:17.875763" elapsed="0.116734"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-07T16:32:17.994057" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${count}</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-07T16:32:17.993405" elapsed="0.000843"/>
+</kw>
+<status status="PASS" start="2025-08-07T16:32:15.721793" elapsed="2.273744"/>
+</test>
+<test id="s1-t2" name="Update With Invalid ID" line="13">
+<kw name="Connect To Mongo" owner="MongoDBLibrary">
+<arg>${MONGO_URI}</arg>
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-07T16:32:17.997912" elapsed="0.184342"/>
+</kw>
+<kw name="Update Product Price" owner="MongoDBLibrary">
+<msg time="2025-08-07T16:32:20.363385" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>000000000000000000000000</arg>
+<arg>20.0</arg>
+<status status="PASS" start="2025-08-07T16:32:18.183089" elapsed="2.180388"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-07T16:32:20.364441" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${count}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-07T16:32:20.364078" elapsed="0.000508"/>
+</kw>
+<status status="PASS" start="2025-08-07T16:32:17.997023" elapsed="2.368100"/>
+</test>
+<test id="s1-t3" name="Update Malformed ID" line="18">
+<kw name="Connect To Mongo" owner="MongoDBLibrary">
+<arg>${MONGO_URI}</arg>
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-07T16:32:20.367179" elapsed="0.208338"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Update Product Price" owner="MongoDBLibrary">
+<msg time="2025-08-07T16:32:20.576100" level="FAIL">InvalidId: 'notanid' is not a valid ObjectId, it must be a 12-byte input or a 24-character hex string</msg>
+<arg>notanid</arg>
+<arg>20.0</arg>
+<status status="FAIL" start="2025-08-07T16:32:20.575972" elapsed="0.000965">InvalidId: 'notanid' is not a valid ObjectId, it must be a 12-byte input or a 24-character hex string</status>
+</kw>
+<arg>*</arg>
+<arg>Update Product Price</arg>
+<arg>notanid</arg>
+<arg>20.0</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2025-08-07T16:32:20.575838" elapsed="0.001223"/>
+</kw>
+<status status="PASS" start="2025-08-07T16:32:20.366511" elapsed="0.211374"/>
+</test>
+<status status="PASS" start="2025-08-07T16:32:15.629104" elapsed="4.949148"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Update Product" id="s1" pass="3" fail="0" skip="0">Update Product</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

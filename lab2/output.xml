@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.13.3 on win32)" generated="2025-08-05T11:37:26.615367" rpa="false" schemaversion="5">
+<suite id="s1" name="Cancel Add Customer" source="C:\Users\Lenovo 2024\Desktop\Examen Qua test\lab2\testcases\cancel_add_customer.robot">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-05T11:37:26.756385" level="INFO">Opening browser 'chrome' to base url 'about:blank'.</msg>
+<arg>about:blank</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-05T11:37:26.756209" elapsed="1.585657"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-05T11:37:28.342077" elapsed="0.113481"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.5s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-08-05T11:37:28.455725" elapsed="0.000200"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>10s</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2025-08-05T11:37:28.456003" elapsed="0.501420"/>
+</kw>
+<doc>Ouvre le navigateur et maximise la fenêtre</doc>
+<status status="PASS" start="2025-08-05T11:37:26.755797" elapsed="2.201844"/>
+</kw>
+<test id="s1-t1" name="Should Be Able To Cancel Adding New Customer" line="9">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-08-05T11:37:28.958810" level="INFO">Opening url 'https://automationplayground.com/crm/index.html'</msg>
+<arg>${CRM_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-08-05T11:37:28.958661" elapsed="2.224910"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Sign In</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-08-05T11:37:31.184445" elapsed="0.517604"/>
+</kw>
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2025-08-05T11:37:31.704598" level="INFO">Clicking link 'Sign In'.</msg>
+<arg>Sign In</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-05T11:37:31.703113" elapsed="1.805715"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-08-05T11:37:33.509434" elapsed="0.518058"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-05T11:37:34.028620" level="INFO">Typing text 'glennleo242@gmail.com' into text field 'id=email-id'.</msg>
+<arg>id=email-id</arg>
+<arg>${VALID_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-05T11:37:34.028124" elapsed="1.621726"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-05T11:37:35.651461" level="INFO">Typing text 'Passer123@' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-05T11:37:35.650791" elapsed="1.595550"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-05T11:37:37.248543" level="INFO">Clicking button 'id=submit-id'.</msg>
+<arg>id=submit-id</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-05T11:37:37.248155" elapsed="2.762710"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Our Happy Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-08-05T11:37:40.011402" elapsed="0.727354"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-05T11:37:40.739465" level="INFO">Clicking element 'id=new-customer'.</msg>
+<arg>id=new-customer</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-05T11:37:40.739194" elapsed="1.575269"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Add Customer</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-08-05T11:37:42.316082" elapsed="0.525438"/>
+</kw>
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2025-08-05T11:37:42.842738" level="INFO">Clicking link 'Cancel'.</msg>
+<arg>Cancel</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-05T11:37:42.842253" elapsed="1.813758"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Our Happy Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-08-05T11:37:44.658617" elapsed="0.525797"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-05T11:37:45.185350" elapsed="3.098421"/>
+</kw>
+<status status="PASS" start="2025-08-05T11:37:28.957760" elapsed="19.326857"/>
+</test>
+<status status="PASS" start="2025-08-05T11:37:26.616486" elapsed="21.669921"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Cancel Add Customer" id="s1" pass="1" fail="0" skip="0">Cancel Add Customer</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

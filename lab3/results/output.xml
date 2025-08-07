@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.13.3 on win32)" generated="2025-08-07T18:49:10.322450" rpa="false" schemaversion="5">
+<suite id="s1" name="CreateShippingFulfillment" source="C:\Users\Lenovo 2024\Desktop\Examen_qa_test\lab3\testcases\CreateShippingFulfillment.robot">
+<kw name="Create Session" owner="RequestsLibrary" type="SETUP">
+<msg time="2025-08-07T18:49:10.596905" level="INFO">Creating Session using : alias=ebay, url=https://api.ebay.com/sell/fulfillment/v1, headers=Evaluate json.load(open('resources/headers.json')) json,                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2025-08-07T18:49:10.597089" level="FAIL">ValueError: not enough values to unpack (expected 2, got 1)</msg>
+<arg>ebay</arg>
+<arg>${Locator.BASE_URL}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="FAIL" start="2025-08-07T18:49:10.596355" elapsed="0.001578">ValueError: not enough values to unpack (expected 2, got 1)</status>
+</kw>
+<test id="s1-t1" name="Test Create Fulfillment Success" line="13">
+<doc>Scénario passant: code 201 attendu</doc>
+<status status="FAIL" start="2025-08-07T18:49:10.599292" elapsed="0.000365">Parent suite setup failed:
+ValueError: not enough values to unpack (expected 2, got 1)</status>
+</test>
+<test id="s1-t2" name="Test Create Fulfillment Failure" line="20">
+<doc>Scénario non passant: code 400 attendu</doc>
+<status status="FAIL" start="2025-08-07T18:49:10.599990" elapsed="0.000202">Parent suite setup failed:
+ValueError: not enough values to unpack (expected 2, got 1)</status>
+</test>
+<status status="FAIL" start="2025-08-07T18:49:10.323531" elapsed="0.277000">Suite setup failed:
+ValueError: not enough values to unpack (expected 2, got 1)</status>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="CreateShippingFulfillment" id="s1" pass="0" fail="2" skip="0">CreateShippingFulfillment</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

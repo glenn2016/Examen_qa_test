@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.13.3 on win32)" generated="2025-08-07T20:49:58.632905" rpa="false" schemaversion="5">
+<suite id="s1" name="Authentification" source="C:\Users\Lenovo 2024\Desktop\Examen_qa_test\lab4\testcases\authentification.robot">
+<kw name="Run Keyword" owner="BuiltIn" type="SETUP">
+<kw name="Open Application MyApp" owner="authentification">
+<kw name="Open Application" owner="AppiumLibrary">
+<kw name="Capture Page Screenshot" owner="AppiumLibrary">
+<msg time="2025-08-07T20:49:59.061183" level="FAIL">No application is open</msg>
+<doc>Takes a screenshot of the current page and embeds it into the log.</doc>
+<status status="FAIL" start="2025-08-07T20:49:59.060948" elapsed="0.204918">No application is open</status>
+</kw>
+<msg time="2025-08-07T20:49:59.267578" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: No application is open</msg>
+<msg time="2025-08-07T20:49:59.268214" level="FAIL">AttributeError: 'NoneType' object has no attribute 'to_capabilities'</msg>
+<arg>${REMOTE_URL}</arg>
+<arg>platformName=${PLATFORM_NAME}</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>automationName=${AUTOMATION_NAME}</arg>
+<arg>appPackage=${APP_PACKAGE}</arg>
+<arg>appActivity=${APP_ACTIVITY}</arg>
+<arg>noReset=true</arg>
+<doc>Opens a new application to given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/server-args.md
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | no     | alias             |</doc>
+<status status="FAIL" start="2025-08-07T20:49:59.060131" elapsed="0.209685">AttributeError: 'NoneType' object has no attribute 'to_capabilities'</status>
+</kw>
+<status status="FAIL" start="2025-08-07T20:49:59.059954" elapsed="0.210257">AttributeError: 'NoneType' object has no attribute 'to_capabilities'</status>
+</kw>
+<arg>Open Application MyApp</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="FAIL" start="2025-08-07T20:49:59.059626" elapsed="0.210673">AttributeError: 'NoneType' object has no attribute 'to_capabilities'</status>
+</kw>
+<test id="s1-t1" name="Open Application and Login" line="13">
+<tag>"init"</tag>
+<status status="FAIL" start="2025-08-07T20:49:59.270787" elapsed="0.001825">Parent suite setup failed:
+AttributeError: 'NoneType' object has no attribute 'to_capabilities'</status>
+</test>
+<status status="FAIL" start="2025-08-07T20:49:58.634127" elapsed="0.640458">Suite setup failed:
+AttributeError: 'NoneType' object has no attribute 'to_capabilities'</status>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">"init"</stat>
+</tag>
+<suite>
+<stat name="Authentification" id="s1" pass="0" fail="1" skip="0">Authentification</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-08-07T20:49:59.267578" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: No application is open</msg>
+</errors>
+</robot>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.13.3 on win32)" generated="2025-08-04T03:15:21.083831" rpa="false" schemaversion="5">
+<suite id="s1" name="Delete Product" source="C:\Users\Lenovo 2024\Desktop\Examen Qua test\lab1\test_case\delete_product.robot">
+<test id="s1-t1" name="Delete Valid Product" line="7">
+<kw name="Connect To Mongo" owner="MongoDBLibrary">
+<arg>${MONGO_URI}</arg>
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-04T03:15:21.177543" elapsed="0.387173"/>
+</kw>
+<kw name="Insert Product" owner="MongoDBLibrary">
+<msg time="2025-08-04T03:15:23.865633" level="INFO">${id} = 689009a9bd0a22713d8ccb4f</msg>
+<var>${id}</var>
+<arg>{"title": "Socks", "price": 5.0, "description": "Comfortable socks", "category": "clothing", "image": "img", "rating": {"rate": 4.1, "count": 42}}</arg>
+<status status="PASS" start="2025-08-04T03:15:21.565015" elapsed="2.300766"/>
+</kw>
+<kw name="Delete Product" owner="MongoDBLibrary">
+<msg time="2025-08-04T03:15:23.942238" level="INFO">${deleted} = 1</msg>
+<var>${deleted}</var>
+<arg>${id}</arg>
+<status status="PASS" start="2025-08-04T03:15:23.866449" elapsed="0.075903"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-04T03:15:23.943585" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${deleted}</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-04T03:15:23.943138" elapsed="0.000594"/>
+</kw>
+<status status="PASS" start="2025-08-04T03:15:21.177017" elapsed="2.767240"/>
+</test>
+<test id="s1-t2" name="Delete Nonexistent Product" line="13">
+<kw name="Connect To Mongo" owner="MongoDBLibrary">
+<arg>${MONGO_URI}</arg>
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-04T03:15:23.946141" elapsed="0.197988"/>
+</kw>
+<kw name="Delete Product" owner="MongoDBLibrary">
+<msg time="2025-08-04T03:15:24.863553" level="INFO">${deleted} = 0</msg>
+<var>${deleted}</var>
+<arg>000000000000000000000000</arg>
+<status status="PASS" start="2025-08-04T03:15:24.144390" elapsed="0.719236"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-04T03:15:24.864488" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${deleted}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-04T03:15:24.864201" elapsed="0.000393"/>
+</kw>
+<status status="PASS" start="2025-08-04T03:15:23.945488" elapsed="0.919464"/>
+</test>
+<test id="s1-t3" name="Delete Malformed ID" line="18">
+<kw name="Connect To Mongo" owner="MongoDBLibrary">
+<arg>${MONGO_URI}</arg>
+<arg>${DB_NAME}</arg>
+<status status="PASS" start="2025-08-04T03:15:24.867133" elapsed="0.197421"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Delete Product" owner="MongoDBLibrary">
+<msg time="2025-08-04T03:15:25.065024" level="FAIL">InvalidId: 'invalidid' is not a valid ObjectId, it must be a 12-byte input or a 24-character hex string</msg>
+<arg>invalidid</arg>
+<status status="FAIL" start="2025-08-04T03:15:25.064902" elapsed="0.000879">InvalidId: 'invalidid' is not a valid ObjectId, it must be a 12-byte input or a 24-character hex string</status>
+</kw>
+<arg>*</arg>
+<arg>Delete Product</arg>
+<arg>invalidid</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2025-08-04T03:15:25.064758" elapsed="0.001155"/>
+</kw>
+<status status="PASS" start="2025-08-04T03:15:24.866579" elapsed="0.199640"/>
+</test>
+<status status="PASS" start="2025-08-04T03:15:21.084819" elapsed="3.981755"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Delete Product" id="s1" pass="3" fail="0" skip="0">Delete Product</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
